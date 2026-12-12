@@ -1,0 +1,1432 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ponyverse ✨</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#fff8fc;
+  --card:#ffffff;
+  --text:#574966;
+  --muted:#897b94;
+  --pink:#efa6ce;
+  --purple:#a78bd4;
+  --blue:#a6dff0;
+  --soft:#f9e9f5;
+  --shadow:0 8px 28px #bda1d522;
+}
+
+body.dark {
+  --bg:#211d32;
+  --card:#302943;
+  --text:#f7eafa;
+  --muted:#c3b4d0;
+  --soft:#423450;
+  --shadow:0 8px 28px #00000030;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+html {scroll-behavior:smooth}
+
+body {
+  font-family:'Poppins',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:background .3s,color .3s;
+  overflow-x:hidden;
+}
+
+nav {
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:var(--card);
+  padding:13px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  box-shadow:var(--shadow);
+}
+
+.logo {
+  font-size:23px;
+  font-weight:800;
+  color:#b27dc9;
+}
+
+.nav-links {
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+
+.nav-links a {
+  color:var(--text);
+  text-decoration:none;
+  font-size:12px;
+  font-weight:600;
+}
+
+.nav-links a:hover {color:#d77eaf}
+
+.menu-btn {
+  display:none;
+  border:0;
+  background:none;
+  color:var(--text);
+  font-size:25px;
+}
+
+section {
+  padding:70px 8%;
+  scroll-margin-top:65px;
+}
+
+.hero {
+  min-height:540px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:35px;
+  background:linear-gradient(130deg,#ffe0ef,#e9dcff,#d9f5ff);
+  color:#75599b;
+}
+
+.hero-content {max-width:570px}
+
+.eyebrow {
+  color:#a276c7;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+.hero h1 {
+  font-size:clamp(38px,6vw,65px);
+  line-height:1.15;
+  margin:15px 0;
+}
+
+.hero p {line-height:1.9}
+
+.hero-art {
+  width:min(40%,390px);
+  animation:float 4s ease-in-out infinite;
+}
+
+.hero-art img {
+  width:100%;
+  max-height:350px;
+  object-fit:contain;
+}
+
+.section-title {
+  text-align:center;
+  margin-bottom:32px;
+}
+
+.section-title h2 {
+  font-size:clamp(26px,4vw,38px);
+  color:#a276c7;
+}
+
+.section-title p {
+  margin-top:8px;
+  color:var(--muted);
+}
+
+.btn {
+  display:inline-block;
+  border:0;
+  border-radius:30px;
+  padding:12px 22px;
+  margin-top:18px;
+  background:linear-gradient(100deg,#e99bc8,#a98cde);
+  color:white;
+  font:inherit;
+  font-weight:700;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.btn:hover {
+  transform:translateY(-3px);
+  box-shadow:0 8px 18px #b88bc744;
+}
+
+.card {
+  background:var(--card);
+  border-radius:24px;
+  padding:25px;
+  box-shadow:var(--shadow);
+}
+
+.character-area {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:30px;
+}
+
+.character-picture {
+  min-height:310px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#ffe4f1,#e9e2ff,#e0f8ff);
+  border-radius:25px;
+  overflow:hidden;
+}
+
+.character-picture img {
+  width:90%;
+  height:300px;
+  object-fit:contain;
+  animation:fade .5s ease;
+}
+
+.character-info h3 {
+  color:#a276c7;
+  font-size:30px;
+}
+
+.character-info p {
+  line-height:1.8;
+  margin:12px 0;
+}
+
+.tag-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.tag {
+  padding:7px 13px;
+  border-radius:30px;
+  background:#f9e5f1;
+  color:#a45e91;
+  font-size:12px;
+  font-weight:600;
+}
+
+.controls {
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
+
+.controls button {
+  padding:10px 20px;
+  border:0;
+  border-radius:25px;
+  background:#eadcf8;
+  color:#795c9c;
+  font:inherit;
+  font-weight:700;
+  cursor:pointer;
+}
+
+.dots {
+  display:flex;
+  gap:9px;
+  margin-top:17px;
+}
+
+.dot {
+  width:10px;
+  height:10px;
+  border:0;
+  border-radius:50%;
+  background:#dfcce9;
+  cursor:pointer;
+}
+
+.dot.active {background:#b27dce;transform:scale(1.3)}
+
+.soft-section {background:var(--soft)}
+
+.quiz-box {
+  max-width:760px;
+  margin:auto;
+}
+
+.progress {
+  height:8px;
+  background:#eee5f4;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0 25px;
+}
+
+.progress-bar {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#ed9bc9,#a98cde);
+  transition:.3s;
+}
+
+.quiz-question {
+  font-size:19px;
+  font-weight:700;
+  margin:18px 0;
+}
+
+.quiz-options {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.quiz-option {
+  border:2px solid #eee2f5;
+  border-radius:15px;
+  padding:15px;
+  background:var(--card);
+  color:var(--text);
+  font:inherit;
+  text-align:left;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.quiz-option:hover {
+  border-color:#c69bdc;
+  background:var(--soft);
+}
+
+.quiz-result {text-align:center}
+
+.quiz-result img {
+  width:190px;
+  height:190px;
+  object-fit:contain;
+}
+
+.result-name {
+  color:#a276c7;
+  font-size:27px;
+}
+
+.cutie-box {
+  max-width:700px;
+  margin:auto;
+  text-align:center;
+}
+
+.cutie-mark {
+  font-size:85px;
+  margin:15px 0;
+  animation:pop .5s ease;
+}
+
+.cutie-box p {line-height:1.8}
+
+.gallery {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.gallery-card {
+  border:0;
+  background:var(--card);
+  color:var(--text);
+  border-radius:20px;
+  padding:15px;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  font:inherit;
+  transition:.25s;
+}
+
+.gallery-card:hover {transform:translateY(-6px)}
+
+.gallery-card img {
+  width:100%;
+  height:190px;
+  object-fit:contain;
+  background:linear-gradient(140deg,#fff0f7,#eee9ff);
+  border-radius:15px;
+}
+
+.gallery-card h3 {
+  color:#a276c7;
+  margin:12px 0 4px;
+}
+
+.gallery-card p {
+  font-size:12px;
+  color:var(--muted);
+}
+
+.gallery-detail {
+  display:none;
+  margin-top:25px;
+  text-align:center;
+}
+
+.gallery-detail.show {display:block;animation:fade .3s}
+
+.gallery-detail img {
+  width:180px;
+  height:180px;
+  object-fit:contain;
+}
+
+/* PONYVILLE MAP */
+
+.map-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.map-place {
+  min-height:150px;
+  border:2px solid #eeddf5;
+  border-radius:20px;
+  background:var(--card);
+  color:var(--text);
+  cursor:pointer;
+  font:inherit;
+  padding:15px;
+  transition:.25s;
+}
+
+.map-place:hover {
+  transform:translateY(-5px);
+  border-color:#d8a5df;
+}
+
+.map-place span {
+  display:block;
+  font-size:40px;
+  margin-bottom:8px;
+}
+
+.map-detail {
+  margin-top:20px;
+  text-align:center;
+  min-height:100px;
+}
+
+/* CUTIE MARK COLLECTION */
+
+.collection-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:13px;
+  margin-top:20px;
+}
+
+.collection-item {
+  text-align:center;
+  background:var(--soft);
+  border-radius:17px;
+  padding:15px 7px;
+}
+
+.collection-item .symbol {font-size:35px}
+.collection-item p {font-size:12px;margin-top:5px}
+
+.collection-item.locked {opacity:.35;filter:grayscale(1)}
+
+.collection-count {
+  color:#a276c7;
+  font-weight:700;
+}
+
+/* DIARY */
+
+.diary-box {
+  max-width:700px;
+  margin:auto;
+}
+
+textarea, input, select {
+  width:100%;
+  border:2px solid #eee2f5;
+  border-radius:14px;
+  padding:13px;
+  background:var(--card);
+  color:var(--text);
+  font:inherit;
+  outline:none;
+  margin-top:10px;
+}
+
+textarea:focus, input:focus, select:focus {
+  border-color:#bd95d9;
+}
+
+.diary-entry {
+  padding:15px;
+  margin-top:13px;
+  background:var(--soft);
+  border-radius:15px;
+  overflow-wrap:anywhere;
+}
+
+.diary-entry small {
+  display:block;
+  color:var(--muted);
+  margin-bottom:5px;
+}
+
+.diary-entry button {
+  float:right;
+  border:0;
+  background:none;
+  color:#d46c9b;
+  cursor:pointer;
+}
+
+/* DRESS UP */
+
+.dress-area {
+  max-width:750px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+  align-items:center;
+}
+
+.dress-preview {
+  position:relative;
+  min-height:300px;
+  background:linear-gradient(145deg,#ffe4f1,#e9e2ff,#e0f8ff);
+  border-radius:25px;
+  display:grid;
+  place-items:center;
+}
+
+.dress-preview img {
+  width:90%;
+  height:270px;
+  object-fit:contain;
+}
+
+.dress-accessory {
+  position:absolute;
+  font-size:42px;
+  right:16%;
+  top:12%;
+  animation:float 3s infinite;
+}
+
+.dress-controls label {
+  display:block;
+  margin-top:14px;
+  font-size:13px;
+  font-weight:700;
+}
+
+/* SURPRISE */
+
+.surprise-box {
+  max-width:650px;
+  margin:auto;
+  text-align:center;
+}
+
+.surprise-emoji {
+  font-size:70px;
+  margin:15px;
+  animation:float 3s infinite;
+}
+
+.surprise-message {
+  font-size:18px;
+  line-height:1.8;
+  min-height:70px;
+}
+
+/* FOOTER */
+
+.friendship {
+  background:linear-gradient(120deg,#fce4f1,#eee5ff,#e2f7ff);
+  text-align:center;
+  color:#75599b;
+}
+
+.friendship p {
+  max-width:650px;
+  margin:12px auto;
+  line-height:1.8;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  background:var(--card);
+  color:var(--muted);
+  font-size:13px;
+}
+
+.theme-toggle {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  z-index:60;
+  width:52px;
+  height:52px;
+  border:0;
+  border-radius:50%;
+  background:#a98cde;
+  color:white;
+  font-size:23px;
+  cursor:pointer;
+  box-shadow:var(--shadow);
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-15px)}
+}
+@keyframes fade {
+  from {opacity:0;transform:translateY(8px)}
+  to {opacity:1;transform:translateY(0)}
+}
+@keyframes pop {
+  from {transform:scale(.5);opacity:0}
+  to {transform:scale(1);opacity:1}
+}
+
+@media(max-width:850px) {
+  .menu-btn {display:block}
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:58px;
+    left:0;
+    width:100%;
+    padding:20px;
+    background:var(--card);
+    flex-direction:column;
+  }
+  .nav-links.open {display:flex}
+  .hero {flex-direction:column;text-align:center;padding-top:55px}
+  .hero-art {width:75%}
+  .character-area,.dress-area {grid-template-columns:1fr}
+  .feature-grid,.gallery {grid-template-columns:repeat(2,1fr)}
+  .map-grid {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:520px) {
+  section {padding:50px 5%}
+  .gallery,.quiz-options {grid-template-columns:1fr}
+  .map-grid {grid-template-columns:1fr 1fr}
+  .collection-grid {grid-template-columns:repeat(3,1fr)}
+  .character-picture img {height:240px}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">✨ Ponyverse</div>
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <div class="nav-links" id="navLinks">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#characters" onclick="closeMenu()">Characters</a>
+    <a href="#quiz" onclick="closeMenu()">Quiz</a>
+    <a href="#cutie" onclick="closeMenu()">Cutie Mark</a>
+    <a href="#gallery" onclick="closeMenu()">Gallery</a>
+    <a href="#ponyville" onclick="closeMenu()">Ponyville</a>
+    <a href="#diary" onclick="closeMenu()">Diary</a>
+    <a href="#dressup" onclick="closeMenu()">Dress Up</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">WELCOME TO THE MAGIC WORLD</div>
+    <h1>Friendship is<br>Magic! ✨</h1>
+    <p>
+      Selamat datang di Ponyville! Kenali karakter favoritmu,
+      temukan pony yang cocok dengan kepribadianmu, dan jelajahi
+      dunia penuh persahabatan dan keajaiban.
+    </p>
+    <a href="#characters" class="btn">Explore Ponyverse →</a>
+  </div>
+
+  <div class="hero-art">
+    <img src="images/twilight.png" alt="Pony illustration">
+  </div>
+</section>
+
+<!-- CHARACTER SLIDER -->
+
+<section id="characters">
+  <div class="section-title">
+    <h2>Meet the Ponies 🦄</h2>
+    <p>Kenali enam karakter Ponyverse.</p>
+  </div>
+
+  <div class="character-area card">
+    <div class="character-picture">
+      <img src="images/twilight.png" id="ponyArt" alt="Twilight Sparkle">
+    </div>
+    <div class="character-info">
+      <div class="eyebrow">GET TO KNOW THEM</div>
+      <h3 id="ponyName">Twilight Sparkle</h3>
+      <p id="ponyRole">The Princess of Friendship</p>
+      <p id="ponyDesc"></p>
+      <div class="tag-list" id="ponyTraits"></div>
+      <div class="controls">
+        <button onclick="changePony(-1)">← Prev</button>
+        <button onclick="changePony(1)">Next →</button>
+      </div>
+      <div class="dots" id="ponyDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+
+<section class="soft-section" id="quiz">
+  <div class="section-title">
+    <h2>Which Pony Are You? 💗</h2>
+    <p>Jawab pertanyaannya dan temukan pony yang cocok denganmu!</p>
+  </div>
+
+  <div class="quiz-box card" id="quizBox">
+    <div class="eyebrow">PONY PERSONALITY QUIZ</div>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <p id="questionCount"></p>
+    <div class="quiz-question" id="questionText"></div>
+    <div class="quiz-options" id="quizOptions"></div>
+  </div>
+</section>
+
+<!-- RANDOM CUTIE MARK -->
+
+<section id="cutie">
+  <div class="section-title">
+    <h2>Discover Your Cutie Mark ⭐</h2>
+    <p>Simbol apa yang cocok untukmu?</p>
+  </div>
+
+  <div class="cutie-box card">
+    <p>Tekan tombol untuk mendapatkan cutie mark acak!</p>
+    <div class="cutie-mark" id="cutieSymbol">✨</div>
+    <h3 id="cutieName">Your special talent</h3>
+    <p id="cutieMeaning">Setiap pony punya keunikan masing-masing.</p>
+    <button class="btn" onclick="randomCutie()">Find My Cutie Mark ✨</button>
+  </div>
+</section>
+
+<!-- CUTIE MARK COLLECTION -->
+
+<section class="soft-section" id="collection">
+  <div class="section-title">
+    <h2>My Cutie Mark Collection 💎</h2>
+    <p>Kumpulkan simbol-simbol spesialmu!</p>
+  </div>
+
+  <div class="card">
+    <p class="collection-count" id="collectionCount">0 / 8 collected</p>
+    <div class="collection-grid" id="collectionGrid"></div>
+    <p style="font-size:12px;color:var(--muted);margin-top:15px">
+      Setiap simbol yang kamu dapatkan melalui Random Cutie Mark
+      akan masuk ke koleksimu.
+    </p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+  <div class="section-title">
+    <h2>Character Gallery 🎀</h2>
+    <p>Klik karakter untuk melihat informasi lengkapnya.</p>
+  </div>
+
+  <div class="gallery" id="galleryGrid"></div>
+
+  <div class="gallery-detail card" id="galleryDetail">
+    <img id="galleryImage" src="" alt="">
+    <h3 id="galleryName"></h3>
+    <p id="galleryDescription"></p>
+    <div class="tag-list" id="galleryTraits" style="justify-content:center;margin-top:12px"></div>
+  </div>
+</section>
+
+<!-- EXPLORE PONYVILLE -->
+
+<section class="soft-section" id="ponyville">
+  <div class="section-title">
+    <h2>Explore Ponyville 🏡</h2>
+    <p>Pilih lokasi dan jelajahi dunia Ponyville!</p>
+  </div>
+
+  <div class="map-grid">
+    <button class="map-place" onclick="explorePlace(0)">
+      <span>🏰</span><b>Twilight's Castle</b>
+    </button>
+    <button class="map-place" onclick="explorePlace(1)">
+      <span>🧁</span><b>Sugarcube Corner</b>
+    </button>
+    <button class="map-place" onclick="explorePlace(2)">
+      <span>🌳</span><b>Everfree Forest</b>
+    </button>
+    <button class="map-place" onclick="explorePlace(3)">
+      <span>🍎</span><b>Sweet Apple Acres</b>
+    </button>
+    <button class="map-place" onclick="explorePlace(4)">
+      <span>☁️</span><b>Cloudsdale</b>
+    </button>
+    <button class="map-place" onclick="explorePlace(5)">
+      <span>💎</span><b>Carousel Boutique</b>
+    </button>
+  </div>
+
+  <div class="map-detail card" id="mapDetail">
+    <h3>Welcome to Ponyville!</h3>
+    <p>Pilih salah satu tempat di atas untuk memulai petualanganmu.</p>
+  </div>
+</section>
+
+<!-- FRIENDSHIP DIARY -->
+
+<section id="diary">
+  <div class="section-title">
+    <h2>Friendship Diary 📖</h2>
+    <p>Tulis cerita, pesan, atau kenangan persahabatanmu.</p>
+  </div>
+
+  <div class="diary-box card">
+    <label for="diaryTitle">Judul cerita</label>
+    <input id="diaryTitle" maxlength="60" placeholder="Contoh: My Best Friendship">
+
+    <label for="diaryText">Ceritamu</label>
+    <textarea id="diaryText" rows="5" maxlength="1000"
+      placeholder="Tuliskan ceritamu di sini..."></textarea>
+
+    <button class="btn" onclick="saveDiary()">Save My Memory 💗</button>
+
+    <h3 style="margin-top:30px;color:#a276c7">My Memories</h3>
+    <div id="diaryEntries"></div>
+  </div>
+</section>
+
+<!-- PONY DRESS UP -->
+
+<section class="soft-section" id="dressup">
+  <div class="section-title">
+    <h2>Pony Dress Up 👗</h2>
+    <p>Buat tampilan pony sesuai gayamu!</p>
+  </div>
+
+  <div class="dress-area card">
+    <div class="dress-preview">
+      <img id="dressPony" src="images/twilight.png" alt="Dress up pony">
+      <div class="dress-accessory" id="dressAccessory">🎀</div>
+    </div>
+
+    <div class="dress-controls">
+      <h3 style="color:#a276c7">Customize your pony!</h3>
+
+      <label for="dressCharacter">Choose Character</label>
+      <select id="dressCharacter" onchange="updateDress()">
+        <option value="0">Twilight Sparkle</option>
+        <option value="1">Rainbow Dash</option>
+        <option value="2">Pinkie Pie</option>
+        <option value="3">Fluttershy</option>
+        <option value="4">Rarity</option>
+        <option value="5">Applejack</option>
+      </select>
+
+      <label for="dressAccessorySelect">Choose Accessory</label>
+      <select id="dressAccessorySelect" onchange="updateDress()">
+        <option value="🎀">Ribbon 🎀</option>
+        <option value="👑">Crown 👑</option>
+        <option value="🌸">Flower 🌸</option>
+        <option value="⭐">Star ⭐</option>
+        <option value="🦋">Butterfly 🦋</option>
+        <option value="💎">Gem 💎</option>
+        <option value="🌈">Rainbow 🌈</option>
+        <option value="">No accessory</option>
+      </select>
+
+      <label for="dressBackground">Choose Background</label>
+      <select id="dressBackground" onchange="updateDress()">
+        <option value="linear-gradient(145deg,#ffe4f1,#e9e2ff,#e0f8ff)">Pastel Dream</option>
+        <option value="linear-gradient(145deg,#ffd6e8,#f5b5ce)">Pink Cloud</option>
+        <option value="linear-gradient(145deg,#d6eaff,#d9f5ff)">Blue Sky</option>
+        <option value="linear-gradient(145deg,#e9dcff,#d7c7fa)">Purple Magic</option>
+        <option value="linear-gradient(145deg,#fff1c9,#f9d8a5)">Golden Sunset</option>
+      </select>
+
+      <button class="btn" onclick="resetDress()">Reset Look ↻</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAGIC SURPRISE -->
+
+<section id="surprise">
+  <div class="section-title">
+    <h2>Magic Surprise ✨</h2>
+    <p>Kejutan kecil dari dunia Ponyverse!</p>
+  </div>
+
+  <div class="surprise-box card">
+    <div class="surprise-emoji" id="surpriseEmoji">🎁</div>
+    <p class="surprise-message" id="surpriseMessage">
+      Klik tombol untuk mendapatkan kejutan!
+    </p>
+    <button class="btn" onclick="magicSurprise()">Surprise Me! ✨</button>
+  </div>
+</section>
+
+<!-- FRIENDSHIP -->
+
+<section class="friendship" id="friendship">
+  <div class="section-title">
+    <h2>Friendship is Magic 💜</h2>
+  </div>
+  <p>
+    Persahabatan bukan tentang menjadi sama, tetapi tentang
+    menerima perbedaan, saling mendukung, dan tumbuh bersama.
+    Setiap pony punya kelebihan yang membuat mereka istimewa.
+  </p>
+</section>
+
+<footer>
+  Made with 💗 for Ponyverse | My Little Pony Fan Website
+</footer>
+
+<button class="theme-toggle" onclick="toggleTheme()" id="themeButton"
+  aria-label="Ganti tema">🌙</button>
+
+<script>
+
+// DATA KARAKTER
+
+const ponies = [
+  {
+    name:"Twilight Sparkle",
+    role:"The Princess of Friendship",
+    image:"images/twilight.png",
+    desc:"Pony pintar, rajin belajar, bertanggung jawab, dan menghargai persahabatan.",
+    traits:["Smart","Responsible","Kind"]
+  },
+  {
+    name:"Rainbow Dash",
+    role:"The Element of Loyalty",
+    image:"images/rainbow.png",
+    desc:"Pony pemberani, percaya diri, cepat, dan selalu setia kepada teman.",
+    traits:["Brave","Confident","Loyal"]
+  },
+  {
+    name:"Pinkie Pie",
+    role:"The Element of Laughter",
+    image:"images/pinkie.png",
+    desc:"Pony ceria yang suka membuat orang lain tertawa dan bahagia.",
+    traits:["Funny","Cheerful","Friendly"]
+  },
+  {
+    name:"Fluttershy",
+    role:"The Element of Kindness",
+    image:"images/fluttershy.png",
+    desc:"Pony lembut yang penyayang dan peduli terhadap hewan.",
+    traits:["Gentle","Caring","Patient"]
+  },
+  {
+    name:"Rarity",
+    role:"The Element of Generosity",
+    image:"images/rarity.png",
+    desc:"Pony kreatif yang menyukai keindahan dan senang membantu teman.",
+    traits:["Creative","Elegant","Generous"]
+  },
+  {
+    name:"Applejack",
+    role:"The Element of Honesty",
+    image:"images/applejack.png",
+    desc:"Pony pekerja keras yang jujur, kuat, dan bisa diandalkan.",
+    traits:["Honest","Hardworking","Reliable"]
+  }
+];
+
+// NAVIGATION
+
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("open");
+}
+
+function closeMenu() {
+  document.getElementById("navLinks").classList.remove("open");
+}
+
+// CHARACTER SLIDER
+
+let currentPony = 0;
+
+function showPony() {
+  const p = ponies[currentPony];
+  const art = document.getElementById("ponyArt");
+
+  art.style.animation = "none";
+  void art.offsetWidth;
+  art.style.animation = "fade .5s ease";
+  art.src = p.image;
+  art.alt = p.name;
+
+  document.getElementById("ponyName").textContent = p.name;
+  document.getElementById("ponyRole").textContent = p.role;
+  document.getElementById("ponyDesc").textContent = p.desc;
+
+  document.getElementById("ponyTraits").innerHTML =
+    p.traits.map(t=>`<span class="tag">${t}</span>`).join("");
+
+  document.getElementById("ponyDots").innerHTML =
+    ponies.map((_,i)=>`
+      <button class="dot ${i===currentPony?"active":""}"
+      onclick="goToPony(${i})" aria-label="Karakter ${i+1}"></button>
+    `).join("");
+}
+
+function changePony(step) {
+  currentPony = (currentPony + step + ponies.length) % ponies.length;
+  showPony();
+}
+
+function goToPony(index) {
+  currentPony = index;
+  showPony();
+}
+
+// PERSONALITY QUIZ
+
+const questions = [
+  {
+    q:"Saat temanmu sedang kesulitan, apa yang kamu lakukan?",
+    a:[
+      ["Mencari solusi terbaik",0],
+      ["Menyemangatinya",2],
+      ["Menemaninya dengan sabar",3],
+      ["Langsung membantu",5]
+    ]
+  },
+  {
+    q:"Saat mendapat tugas kelompok, kamu biasanya...",
+    a:[
+      ["Menyusun rencana",0],
+      ["Membuat suasana seru",2],
+      ["Memastikan semua nyaman",3],
+      ["Menyelesaikan tugas dengan tekun",5]
+    ]
+  },
+  {
+    q:"Apa yang paling kamu nikmati?",
+    a:[
+      ["Belajar hal baru",0],
+      ["Petualangan dan tantangan",1],
+      ["Membuat sesuatu yang indah",4],
+      ["Bersama teman",2]
+    ]
+  },
+  {
+    q:"Jika ada masalah tak terduga, kamu...",
+    a:[
+      ["Berpikir dulu",0],
+      ["Berani mencoba",1],
+      ["Tetap tenang",3],
+      ["Bekerja keras",5]
+    ]
+  },
+  {
+    q:"Hal yang paling menggambarkan dirimu?",
+    a:[
+      ["Suka pengetahuan baru",0],
+      ["Penuh energi",1],
+      ["Membuat orang tersenyum",2],
+      ["Kreatif dan imajinatif",4]
+    ]
+  }
+];
+
+let questionIndex = 0;
+let scores = [0,0,0,0,0,0];
+
+function renderQuestion() {
+  const q = questions[questionIndex];
+
+  document.getElementById("questionCount").textContent =
+    `Pertanyaan ${questionIndex+1} dari ${questions.length}`;
+
+  document.getElementById("progressBar").style.width =
+    `${questionIndex/questions.length*100}%`;
+
+  document.getElementById("questionText").textContent = q.q;
+
+  document.getElementById("quizOptions").innerHTML =
+    q.a.map(answer=>`
+      <button class="quiz-option" onclick="answerQuiz(${answer[1]})">
+        ${answer[0]}
+      </button>
+    `).join("");
+}
+
+function answerQuiz(ponyIndex) {
+  scores[ponyIndex]++;
+  questionIndex++;
+
+  if(questionIndex < questions.length) {
+    renderQuestion();
+  } else {
+    showQuizResult();
+  }
+}
+
+function showQuizResult() {
+  const winnerIndex = scores.indexOf(Math.max(...scores));
+  const winner = ponies[winnerIndex];
+
+  document.getElementById("progressBar").style.width = "100%";
+
+  document.getElementById("quizBox").innerHTML = `
+    <div class="quiz-result">
+      <div class="eyebrow">YOUR PONY MATCH IS...</div>
+      <img src="${winner.image}" alt="${winner.name}">
+      <h3 class="result-name">${winner.name}</h3>
+      <p>${winner.desc}</p>
+      <div class="tag-list" style="justify-content:center;margin-top:15px">
+        ${winner.traits.map(t=>`<span class="tag">${t}</span>`).join("")}
+      </div>
+      <button class="btn" onclick="restartQuiz()">Try Again ↻</button>
+    </div>
+  `;
+}
+
+function restartQuiz() {
+  questionIndex = 0;
+  scores = [0,0,0,0,0,0];
+
+  document.getElementById("quizBox").innerHTML = `
+    <div class="eyebrow">PONY PERSONALITY QUIZ</div>
+    <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+    <p id="questionCount"></p>
+    <div class="quiz-question" id="questionText"></div>
+    <div class="quiz-options" id="quizOptions"></div>
+  `;
+
+  renderQuestion();
+}
+
+// CUTIE MARK DATA
+
+const cutieMarks = [
+  {symbol:"📚",name:"The Book of Knowledge",meaning:"Kamu suka belajar dan punya rasa ingin tahu tinggi."},
+  {symbol:"🌈",name:"The Rainbow Spirit",meaning:"Kamu penuh semangat dan suka mencoba pengalaman baru."},
+  {symbol:"🎈",name:"The Joy Maker",meaning:"Kamu punya cara untuk membuat suasana menyenangkan."},
+  {symbol:"🦋",name:"The Gentle Heart",meaning:"Kamu peduli terhadap orang lain dan hal-hal kecil."},
+  {symbol:"💎",name:"The Creative Gem",meaning:"Kamu punya kreativitas dan perhatian terhadap detail."},
+  {symbol:"🍎",name:"The Honest Heart",meaning:"Kamu menghargai kejujuran dan kerja keras."},
+  {symbol:"🎨",name:"The Artist",meaning:"Kamu suka mengekspresikan ide dan imajinasi."},
+  {symbol:"⭐",name:"The Shining Star",meaning:"Kamu punya semangat untuk terus berkembang."}
+];
+
+// COLLECTION STORAGE
+
+const STORAGE_KEY = "ponyverse-cutie-collection";
+
+function getCollection() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(data)
+      ? data.filter(i=>Number.isInteger(i)&&i>=0&&i<cutieMarks.length)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCollection(collection) {
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(collection));
+}
+
+function renderCollection() {
+  const collected = getCollection();
+
+  document.getElementById("collectionCount").textContent =
+    `${collected.length} / ${cutieMarks.length} collected`;
+
+  document.getElementById("collectionGrid").innerHTML =
+    cutieMarks.map((mark,i)=>{
+      const unlocked = collected.includes(i);
+      return `
+        <div class="collection-item ${unlocked?"":"locked"}">
+          <div class="symbol">${unlocked?mark.symbol:"🔒"}</div>
+          <p>${unlocked?mark.name:"Not discovered"}</p>
+        </div>
+      `;
+    }).join("");
+}
+
+function randomCutie() {
+  const markIndex = Math.floor(Math.random()*cutieMarks.length);
+  const mark = cutieMarks[markIndex];
+
+  document.getElementById("cutieSymbol").textContent = mark.symbol;
+  document.getElementById("cutieName").textContent = mark.name;
+  document.getElementById("cutieMeaning").textContent = mark.meaning;
+
+  const symbol = document.getElementById("cutieSymbol");
+  symbol.style.animation = "none";
+  void symbol.offsetWidth;
+  symbol.style.animation = "pop .5s ease";
+
+  const collection = getCollection();
+
+  if(!collection.includes(markIndex)) {
+    collection.push(markIndex);
+    saveCollection(collection);
+  }
+
+  renderCollection();
+}
+
+// CHARACTER GALLERY
+
+function renderGallery() {
+  document.getElementById("galleryGrid").innerHTML =
+    ponies.map((p,i)=>`
+      <button class="gallery-card" onclick="showGalleryDetail(${i})">
+        <img src="${p.image}" alt="${p.name}" loading="lazy">
+        <h3>${p.name}</h3>
+        <p>${p.role}</p>
+      </button>
+    `).join("");
+}
+
+function showGalleryDetail(index) {
+  const p = ponies[index];
+
+  document.getElementById("galleryImage").src = p.image;
+  document.getElementById("galleryImage").alt = p.name;
+  document.getElementById("galleryName").textContent = p.name;
+  document.getElementById("galleryDescription").textContent = p.desc;
+  document.getElementById("galleryTraits").innerHTML =
+    p.traits.map(t=>`<span class="tag">${t}</span>`).join("");
+
+  const detail = document.getElementById("galleryDetail");
+  detail.classList.add("show");
+  detail.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+// EXPLORE PONYVILLE
+
+const places = [
+  {
+    name:"Twilight's Castle",
+    icon:"🏰",
+    desc:"Tempat tinggal Twilight Sparkle dan pusat kegiatan persahabatan. Di sini banyak hal baru dipelajari!"
+  },
+  {
+    name:"Sugarcube Corner",
+    icon:"🧁",
+    desc:"Toko kue favorit di Ponyville. Tempat Pinkie Pie sering membuat pesta dan menyebarkan kebahagiaan."
+  },
+  {
+    name:"Everfree Forest",
+    icon:"🌳",
+    desc:"Hutan misterius dengan banyak tumbuhan dan makhluk unik. Tempat yang menarik untuk dijelajahi."
+  },
+  {
+    name:"Sweet Apple Acres",
+    icon:"🍎",
+    desc:"Perkebunan keluarga Apple yang terkenal dengan apel dan kerja keras mereka."
+  },
+  {
+    name:"Cloudsdale",
+    icon:"☁️",
+    desc:"Kota di atas awan yang menjadi tempat tinggal banyak pegasus."
+  },
+  {
+    name:"Carousel Boutique",
+    icon:"💎",
+    desc:"Butik milik Rarity yang penuh desain pakaian dan kreativitas."
+  }
+];
+
+function explorePlace(index) {
+  const p = places[index];
+
+  document.getElementById("mapDetail").innerHTML = `
+    <div style="font-size:45px">${p.icon}</div>
+    <h3 style="color:#a276c7">${p.name}</h3>
+    <p style="line-height:1.8;margin-top:10px">${p.desc}</p>
+  `;
+}
+
+// FRIENDSHIP DIARY
+
+const DIARY_KEY = "ponyverse-friendship-diary";
+
+function getDiary() {
+  try {
+    const data = JSON.parse(localStorage.getItem(DIARY_KEY) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+function renderDiary() {
+  const entries = getDiary();
+  const container = document.getElementById("diaryEntries");
+
+  if(entries.length===0) {
+    container.innerHTML = "<p style='margin-top:15px;color:var(--muted)'>Belum ada cerita. Yuk tulis kenangan pertamamu! 💗</p>";
+    return;
+  }
+
+  container.innerHTML = entries.map((entry,i)=>`
+    <div class="diary-entry">
+      <button onclick="deleteDiary(${i})" aria-label="Hapus catatan">✕</button>
+      <small>${entry.date}</small>
+      <h4>${escapeHTML(entry.title)}</h4>
+      <p>${escapeHTML(entry.text).replace(/\n/g,"<br>")}</p>
+    </div>
+  `).join("");
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  }[char]));
+}
+
+function saveDiary() {
+  const title = document.getElementById("diaryTitle").value.trim();
+  const text = document.getElementById("diaryText").value.trim();
+
+  if(!title || !text) {
+    alert("Isi judul dan ceritanya dulu ya! 💗");
+    return;
+  }
+
+  const entries = getDiary();
+
+  entries.unshift({
+    title,
+    text,
+    date:new Date().toLocaleDateString("id-ID")
+  });
+
+  localStorage.setItem(DIARY_KEY,JSON.stringify(entries));
+
+  document.getElementById("diaryTitle").value = "";
+  document.getElementById("diaryText").value = "";
+
+  renderDiary();
+  alert("Kenangan berhasil disimpan! ✨");
+}
+
+function deleteDiary(index) {
+  if(!confirm("Hapus catatan ini?")) return;
+
+  const entries = getDiary();
+  entries.splice(index,1);
+  localStorage.setItem(DIARY_KEY,JSON.stringify(entries));
+  renderDiary();
+}
+
+// PONY DRESS UP
+
+function updateDress() {
+  const character = Number(document.getElementById("dressCharacter").value);
+  const accessory = document.getElementById("dressAccessorySelect").value;
+  const background = document.getElementById("dressBackground").value;
+
+  document.getElementById("dressPony").src = ponies[character].image;
+  document.getElementById("dressPony").alt = ponies[character].name;
+  document.getElementById("dressAccessory").textContent = accessory;
+  document.querySelector(".dress-preview").style.background = background;
+}
+
+function resetDress() {
+  document.getElementById("dressCharacter").value = "0";
+  document.getElementById("dressAccessorySelect").value = "🎀";
+  document.getElementById("dressBackground").selectedIndex = 0;
+  updateDress();
+}
+
+// DAY AND NIGHT MODE
+
+function toggleTheme() {
+  document.body.classList.toggle("dark");
+
+  const dark = document.body.classList.contains("dark");
+
+  document.getElementById("themeButton").textContent =
+    dark ? "☀️" : "🌙";
+
+  localStorage.setItem("ponyverse-theme",dark?"dark":"light");
+}
+
+function loadTheme() {
+  const saved = localStorage.getItem("ponyverse-theme");
+
+  if(saved==="dark") {
+    document.body.classList.add("dark");
+    document.getElementById("themeButton").textContent = "☀️";
+  }
+}
+
+// MAGIC SURPRISE
+
+const surprises = [
+  ["🌈","Kamu punya keunikan yang tidak dimiliki orang lain!"],
+  ["💗","Jangan lupa menghargai teman-teman yang selalu mendukungmu."],
+  ["⭐","Setiap langkah kecil tetap berarti. Terus berkembang!"],
+  ["🦋","Jadilah dirimu sendiri, karena itu sudah istimewa."],
+  ["🎈","Hari ini adalah kesempatan baru untuk menyebarkan kebahagiaan!"],
+  ["💎","Kebaikan kecil bisa memberikan arti besar bagi orang lain."],
+  ["🌸","Tidak perlu sempurna untuk menjadi seseorang yang berharga."],
+  ["✨","Percayalah pada kemampuanmu dan teruslah mencoba!"]
+];
+
+function magicSurprise() {
+  const surprise = surprises[Math.floor(Math.random()*surprises.length)];
+
+  const emoji = document.getElementById("surpriseEmoji");
+  emoji.textContent = surprise[0];
+
+  emoji.style.animation = "none";
+  void emoji.offsetWidth;
+  emoji.style.animation = "pop .5s ease";
+
+  document.getElementById("surpriseMessage").textContent = surprise[1];
+}
+
+// INITIALIZE WEBSITE
+
+showPony();
+renderQuestion();
+renderCollection();
+renderGallery();
+renderDiary();
+loadTheme();
+updateDress();
+
+</script>
+
+</body>
+</html>
